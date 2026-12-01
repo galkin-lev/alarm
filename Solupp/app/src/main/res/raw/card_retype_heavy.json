@@ -1,0 +1,71 @@
+{
+  "description": "Review cards by retyping sentences with learned words",
+  "settings": {
+    "cards": {
+      "min": 3,
+      "max": 7,
+      "description": "Number of cards per session (min-max). Random value chosen each morning."
+    },
+    "chars": {
+      "min": 50,
+      "max": 100,
+      "description": "Minimum characters required per review (min-max). Random target each card."
+    },
+    "tags": {
+      "include": [],
+      "exclude": [],
+      "description": "Filter cards by tags. Empty include = all tags. Exclude overrides include."
+    },
+    "weights": {
+      "base": {
+        "0": { "new": 60, "learning": 20, "maturing": 15, "old": 5 },
+        "1": { "new": 40, "learning": 38, "maturing": 15, "old": 7 },
+        "2": { "new": 25, "learning": 35, "maturing": 28, "old": 12 },
+        "3": { "new": 15, "learning": 25, "maturing": 38, "old": 22 },
+        "4": { "new": 8, "learning": 18, "maturing": 42, "old": 32 },
+        "5": { "new": 5, "learning": 15, "maturing": 45, "old": 35 }
+      },
+      "shift": {
+        "new": 0.7,
+        "learning": 0.8,
+        "maturing": 1.15,
+        "old": 1.2,
+        "description": "Multipliers applied after last base entry. Compounds each review."
+      },
+      "description": "Weight distribution by review count. Higher number = higher chance. User can add more base entries (6, 7, 8...). Shift applies after the last entry."
+    },
+    "variation": {
+      "enabled": true,
+      "strength": 0.15,
+      "description": "Daily random variation to weights (-strength to +strength). Keeps it fresh."
+    },
+    "cooldowns": {
+      "learning": 12,
+      "maturing": { "min": 18, "max": 36 },
+      "old": { "min": 26, "max": 60 },
+      "description": "Hours before card can be shown again. Random range for maturing/old."
+    },
+    "mode": {
+      "active": "normal",
+      "options": ["normal", "learnNew", "learnRecent", "learnOld"],
+      "description": "Review mode. Multiplies all weights by these factors.",
+      "presets": {
+        "learnNew": {
+          "description": "Focus on new cards + recent learning",
+          "weightMultiplier": { "new": 1.3, "learning": 1.15, "maturing": 0.85, "old": 0.7 },
+          "cooldownMultiplier": { "learning": 0.5, "maturing": 0.67, "old": 1.5 }
+        },
+        "learnRecent": {
+          "description": "Reinforce learning + maturing, reduce new",
+          "weightMultiplier": { "new": 0.2, "learning": 1.4, "maturing": 1.3, "old": 0.4 },
+          "cooldownMultiplier": { "learning": 0.67, "maturing": 0.78, "old": 1.8 }
+        },
+        "learnOld": {
+          "description": "Review mature + old cards for long-term retention",
+          "weightMultiplier": { "new": 0.1, "learning": 0.5, "maturing": 1.3, "old": 1.5 },
+          "cooldownMultiplier": { "learning": 1.5, "maturing": 1.5, "old": 0.5 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:background="@android:color/transparent">
+
+    <!-- Row with horizontal lines around text -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Left line -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="2dp"
+            android:layout_marginVertical="6dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1"
+            android:background="#555555" />
+
+        <!-- ✅ Added ID to this TextView -->
+        <TextView
+            android:id="@+id/phase_counter_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:letterSpacing="0.2"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="⏱︎ SOLUPP PHASE ONE ALARM • 1/6"
+            android:textColor="#888888"
+            android:textSize="10sp" />
+
+        <!-- Right line -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="2dp"
+            android:layout_marginVertical="6dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1"
+            android:background="#555555" />
+
+    </LinearLayout>
+
+    <!-- Buttons container -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@drawable/button_outline_connected"
+        android:padding="0dp"
+        android:layout_marginTop="2dp">
+
+        <TextView
+            android:id="@+id/snooze_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="SNOOZE"
+            android:textColor="#888888"
+            android:textSize="13.5sp"
+            android:letterSpacing="0.1"
+            android:gravity="center"
+            android:padding="16dp"
+            android:minHeight="58dp"
+            android:background="@android:color/transparent"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Vertical divider -->
+        <TextView
+            android:layout_width="0.2dp"
+            android:layout_height="match_parent"
+            android:background="#555555"
+            android:layout_marginVertical="8dp" />
+
+        <TextView
+            android:id="@+id/dismiss_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="DISMISS"
+            android:textColor="#888888"
+            android:textSize="13.5sp"
+            android:letterSpacing="0.1"
+            android:gravity="center"
+            android:padding="16dp"
+            android:minHeight="58dp"
+            android:background="@android:color/transparent"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </LinearLayout>
+
+</LinearLayout>

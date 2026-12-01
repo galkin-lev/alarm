@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Solupp</string>
+    <string name="teilt">solupp</string>
+
+    <string name="widget_add_card_label">Add card</string>
+    <string name="widget_add_card_description">Quickly add a new card</string>
+</resources>
